@@ -1,7 +1,9 @@
 import { Button, Spinner } from '@sleetch/react';
-import { Gauge, Menu, Notebook, RotateCcw } from 'lucide-react';
-import { data, Link } from 'react-router';
+import { Gauge, GraphStar, Menu, Notebook, RotateCcw } from 'lucide-react';
+import { useEffect } from 'react';
+import { data, Link, useSearchParams } from 'react-router';
 import Logo from '@/assets/images/branding/logo.svg?react';
+import { Graph } from '@/features/studio/components/tabs/graph';
 import { Overview } from '@/features/studio/components/tabs/overview';
 import { ThemeToggle } from '@/features/theme/components/theme-toggle';
 import { ErrorPage } from '@/shared/components/error-page';
@@ -19,6 +21,17 @@ export const loader = ({ params }: Route.LoaderArgs) => {
 export default function Page({ params }: Route.ComponentProps) {
 	const client = useClient(params['*']);
 	const state = useClientStore();
+	const [searchParams, setSearchParams] = useSearchParams();
+
+	useEffect(() => {
+		if (searchParams.has("tab")) {
+			state.set_tab(searchParams.get("tab") as typeof state.tab)
+		}
+	}, [searchParams, state.set_tab])
+
+	const update_url = (tab: string) => {
+		setSearchParams({ tab })
+	}
 
 	return (
 		<main className="w-full h-screen flex">
@@ -33,11 +46,27 @@ export default function Page({ params }: Route.ComponentProps) {
 					</Button>
 				</header>
 				<div className="p-3 flex-1 w-full space-y-2">
-					<Button variant={state.tab === "overview" ? "secondary" : "ghost"} className="w-full py-2! gap-2 justify-between!" onClick={() => state.set_tab('overview')}>
-						<Gauge className="size-5" /> Overview{' '}
+					<Button
+						variant={state.tab === 'overview' ? 'secondary' : 'ghost'}
+						className="w-full py-2! gap-2 justify-between!"
+						onClick={() => state.set_tab('overview', update_url)}
+					>
+						<Gauge className="size-5" /> Overview
 					</Button>
-					<Button variant={state.tab === "pages" ? "secondary" : "ghost"} className="w-full py-2! gap-2 justify-between!" onClick={() => state.set_tab('pages')}>
-						<Notebook className="size-5" /> Pages{' '}
+					<Button
+						variant={state.tab === 'pages' ? 'secondary' : 'ghost'}
+						className="w-full py-2! gap-2 justify-between!"
+						onClick={() => state.set_tab('pages', update_url)}
+					>
+						<Notebook className="size-5" /> Pages
+					</Button>
+
+					<Button
+						variant={state.tab === 'graph' ? 'secondary' : 'ghost'}
+						className="w-full py-2! gap-2 justify-between!"
+						onClick={() => state.set_tab('graph', update_url)}
+					>
+						<GraphStar className="size-5" /> Graph
 					</Button>
 				</div>
 			</aside>
@@ -58,11 +87,12 @@ export default function Page({ params }: Route.ComponentProps) {
 					</Button>
 				</header>
 				<div className="p-3 size-full min-h-0">
-					<div className="rounded-xl bg-card border size-full overflow-auto p-6">
+					<div className="rounded-xl bg-card border size-full overflow-auto ">
 						{(() => {
 							if (state.loading) return <LoadingPage height="full" />;
 							if (state.tab === 'overview') return <Overview />;
-							return <ErrorPage height='full' message='Oops.' details='This section is still in construction !' />;
+							if (state.tab === 'graph') return <Graph />;
+							return <ErrorPage height="full" message="Oops." details="This section is still in construction !" />;
 						})()}
 					</div>
 				</div>

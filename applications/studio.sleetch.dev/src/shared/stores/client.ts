@@ -9,11 +9,11 @@ type DynamicClientStateVariables = {
 };
 
 type StaticClientStateVariables = {
-	tab: "overview" | "pages"
+	tab: "overview" | "pages" | "graph"
 };
 
 type ClientStateMethods = {
-	set_tab: (tab: StaticClientStateVariables["tab"]) => void;
+	set_tab: (tab: StaticClientStateVariables["tab"], callback?: (tab: StaticClientStateVariables["tab"]) => void) => void;
 	set_languages: (languages: DynamicClientStateVariables["languages"]) => void;
 	set_sources: (sources: DynamicClientStateVariables["sources"]) => void;
 	set_tree: (language: string, tree: tree_object[]) => void;
@@ -48,7 +48,10 @@ export const useClientStore = create<ClientState>((set, get) => ({
 		}))
 		get().refresh_loading()
 	},
-	set_tab: (tab) => set({ tab }),
+	set_tab: (tab, callback) => {
+		set({ tab });
+		callback?.(tab);
+	},
 	set_loading: (loading) => set({ loading }),
 	refresh_loading: () => {
 		const { languages, trees, sources, set_loading } = get()

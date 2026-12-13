@@ -457,6 +457,12 @@
 }
 
 .sleetch-markdown .twoslash .twoslash-hover:hover .twoslash-popup-container,
+.sleetch-markdown .twoslash .twoslash-error-hover:hover .twoslash-popup-container {
+	/* The popup being hovered always stacks above the others. */
+	z-index: 12;
+}
+
+.sleetch-markdown .twoslash .twoslash-hover:hover .twoslash-popup-container,
 .sleetch-markdown .twoslash .twoslash-error-hover:hover .twoslash-popup-container,
 .sleetch-markdown .twoslash .twoslash-query-persisted .twoslash-popup-container,
 .sleetch-markdown .twoslash .twoslash-query-line .twoslash-popup-container {
@@ -564,14 +570,13 @@
 	margin: 0.5em auto;
 }
 
-.sleetch-markdown .twoslash .twoslash-completion-cursor .twoslash-completion-list {
+.sleetch-markdown .twoslash .twoslash-completion-line .twoslash-completion-list {
 	user-select: none;
-	position: absolute;
-	top: 0;
-	left: 0;
-	transform: translate(0, 1.2em);
-	margin: 3px 0 0 -1px;
+	/* Own meta line: reserves vertical space without pushing code sideways. */
+	position: relative;
 	display: inline-block;
+	vertical-align: top;
+	margin: 3px 0 -0.4em -1px;
 	z-index: 8;
 	background: var(--_sleetch-twoslash-popup-bg);
 	border: var(--_sleetch-hr-height) solid var(--_sleetch-twoslash-border-color);
@@ -595,10 +600,24 @@
 	background-color: var(--_sleetch-twoslash-cursor-color);
 	width: 2px;
 	position: absolute;
-	top: -1.6em;
-	height: 1.4em;
+	/* Reach up onto the code line above the popup. */
+	top: -2.4em;
+	height: 2.2em;
 	left: -1px;
 	content: " ";
+}
+
+/* Replicate the line-number gutter so the popup column matches the code above.
+   The counter is shown invisibly so its width always matches the real numbers. */
+.sleetch-markdown
+	pre.line-numbers:not(.no-sleetch-markdown *)
+	code:not(.no-sleetch-markdown *)
+	.twoslash-completion-line:not(.no-sleetch-markdown *)::before {
+	content: counter(step);
+	counter-increment: step 0;
+	display: inline-block;
+	margin-right: 1rem;
+	visibility: hidden;
 }
 
 .sleetch-markdown .twoslash-completion-list li:not(.no-sleetch-markdown *) {
@@ -681,4 +700,11 @@
 	overflow-x: auto;
 	overflow-y: visible;
 	max-width: 100%;
+}
+
+/* Twoslash popups are absolutely positioned. `overflow-x: auto` forces
+   `overflow-y` to compute to `auto` too, clipping them inside the block.
+   Twoslash examples are short, so let the popups escape the box entirely. */
+.sleetch-markdown pre.shiki.twoslash {
+	overflow: visible;
 }

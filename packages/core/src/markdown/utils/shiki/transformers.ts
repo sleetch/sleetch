@@ -1,3 +1,5 @@
+// transformerTwoslashCompletionLine AI Generated
+
 import {
 	transformerMetaHighlight,
 	transformerMetaWordHighlight,
@@ -53,6 +55,74 @@ function parseRangeString(rangeStr: string): number[] {
 	return result;
 }
 
+function hastClassName(node: { properties?: Record<string, unknown> }): string[] {
+	const cls = node.properties?.class ?? node.properties?.className;
+	if (typeof cls === 'string') return cls.split(/\s+/);
+	if (Array.isArray(cls)) return cls.map(String);
+	return [];
+}
+
+function hastIs(node: unknown, tagName: string, className?: string): boolean {
+	const el = node as { type?: string; tagName?: string; properties?: Record<string, unknown> };
+	if (el?.type !== 'element' || el.tagName !== tagName) return false;
+	return !className || hastClassName(el).includes(className);
+}
+
+export function transformerTwoslashCompletionLine(): ShikiTransformer {
+	return {
+		name: 'sleetch:twoslash-completion-line',
+		pre(node) {
+			const code = node.children.find((child) => hastIs(child, 'code'));
+			if (!code) return;
+
+			const lines = (code as { children: unknown[] }).children;
+			for (let i = 0; i < lines.length; i++) {
+				const line = lines[i];
+				if (!hastIs(line, 'span', 'line')) continue;
+				let indent = 0;
+				let popup: unknown | undefined;
+				const walk = (el: { children?: unknown[] }): boolean => {
+					const children = el.children ?? [];
+					for (let c = 0; c < children.length; c++) {
+						const child = children[c];
+						if (hastIs(child, 'span', 'twoslash-completion-cursor')) {
+							popup = (child as { children: unknown[] }).children.find((n) =>
+								hastIs(n, 'ul', 'twoslash-completion-list'),
+							);
+							if (popup) {
+								children.splice(c, 1);
+								return true;
+							}
+							continue;
+						}
+						const node = child as { type?: string; value?: string; children?: unknown[] };
+						if (node?.type === 'text') {
+							indent += node.value?.length ?? 0;
+						} else if (node?.type === 'element' && !isPopupNode(node as never) && walk(node)) {
+							return true;
+						}
+					}
+					return false;
+				};
+				walk(line as { children?: unknown[] });
+				if (!popup) continue;
+				const spaces = ' '.repeat(indent);
+				lines.splice(i + 1, 0, {
+					type: 'element',
+					tagName: 'div',
+					properties: { class: 'twoslash-meta-line twoslash-completion-line' },
+					children: [{ type: 'text', value: spaces }, popup],
+				});
+				i++;
+			}
+		},
+	};
+}
+
+function isPopupNode(el: { properties?: Record<string, unknown> }): boolean {
+	return hastClassName(el).some((c) => c.startsWith('twoslash-popup'));
+}
+
 export function transformerMetaDiff(): ShikiTransformer {
 	return {
 		name: 'sleetch:meta-diff',
@@ -71,13 +141,16 @@ export function transformerMetaDiff(): ShikiTransformer {
 	};
 }
 
-const renderer = rendererRich();
+const renderer = rendererRich({
+	queryRendering: 'line',
+});
 
 export const shiki_transformers = [
 	transformerTwoslash({
 		explicitTrigger: true,
 		renderer,
 	}),
+	transformerTwoslashCompletionLine(),
 	transformerTitle(), // title="src/index.ts"
 	transformerLineNumbers(),
 	transformerMetaHighlight(), // {1,3}

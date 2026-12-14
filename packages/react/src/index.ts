@@ -13,6 +13,8 @@ export { DocumentationSidebarContent } from './components/documentation/sidebar/
 export { DocumentationSidebarToggle } from './components/documentation/sidebar/toggle';
 export { DocumentationToc } from './components/documentation/toc';
 export { DocumentationTocContent } from './components/documentation/toc/content';
+export type { DropdownItem, DropdownProps } from './components/dropdown';
+export { Dropdown } from './components/dropdown';
 export { File, FileSystem, Folder } from './components/file-system';
 export { Spinner } from './components/spinner';
 export { DocumentationProvider, useDocumentationContext } from './contexts/documentation';

@@ -1,16 +1,11 @@
 .default {
-	min-width: var(--_sleetch-toc-width);
-	height: calc(100vh - var(--_sleetch-header-height));
+	min-width: 16rem;
+	max-width: 16rem;
+	align-self: flex-start;
 	position: sticky;
 	top: var(--_sleetch-header-height);
 	color: var(--_sleetch-color-text);
-	padding: var(--_sleetch-padding-root);
-	padding-left: 1em;
-	padding-right: 1em;
-	/*border-left: 1px dashed var(--_sleetch-color-border); */
-	display: flex;
-	flex-direction: column;
-	overflow-y: auto;
+	font-size: 0.875rem;
 }
 
 @media (max-width: 1024px) {
@@ -19,109 +14,117 @@
 	}
 }
 
-@media (min-width: 1025px) and (max-width: 1280px) {
-	.default {
-		min-width: 220px;
-		padding: 1em 1.5em;
-	}
-}
-
 .title {
-	margin: 0 0 0.5em;
-	font-size: 0.9em;
+	margin: 0 0 0.75rem;
+	font-size: 0.875rem;
 	font-weight: var(--_sleetch-font-weight-heading);
 	color: var(--_sleetch-color-text);
 }
 
-.track {
+/* Extra room so the mascot isn't clipped at the top/bottom of the scroll area. */
+.nav {
+	margin-block: -0.75rem;
+	padding-block: 0.75rem;
+	max-height: calc(100vh - 10rem);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+	display: none;
+}
+
+.relative {
 	position: relative;
 }
 
-.line {
+.gutter {
 	position: absolute;
-	left: 0;
 	top: 0;
 	bottom: 0;
-	width: 1px;
-	/* background: var(--_sleetch-color-muted); */
-	z-index: 0;
+	left: 0;
+	z-index: 10;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
 }
 
-.gapDot {
+.gutter:active {
+	cursor: grabbing;
+}
+
+.svg {
 	position: absolute;
+	top: 0;
 	left: 0;
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	background: var(--_sleetch-color-muted-foreground);
-	transform: translate(-50%, -50%);
-	z-index: 1;
-	pointer-events: none;
-	transition: top var(--_sleetch-transition-duration)
-		var(--_sleetch-transition-timing);
+	overflow: visible;
+	color: var(--_sleetch-color-text);
+}
+
+.eye {
+	transform-box: fill-box;
+	transform-origin: center;
+	transition: transform 100ms;
+}
+
+.eye.blink {
+	transform: scaleY(0.1);
+}
+
+.eyeWhite {
+	fill: var(--_sleetch-color-primary-foreground);
 }
 
 .list {
 	position: relative;
-	/* nécessaire pour que le z-index prenne le dessus sur .line */
-	z-index: 1;
 	list-style: none;
 	margin: 0;
 	padding: 0;
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
 }
 
 .item {
 	min-width: 0;
-	/* requis pour que l'ellipsis fonctionne dans un flex/grid parent */
 }
 
 .link {
-	--depth: 1;
-
 	display: block;
-	width: 100%;
-	margin-left: -5px;
-	/* centre la bordure de 3px sur la ligne de 1px */
-	padding-block: 0.4em;
-	padding-left: calc(1em + (var(--depth) - 1) * 0.85em);
-	padding-right: 0.5em;
-
-	border-left: 3px solid transparent;
-
-	font-family: var(--_sleetch-font-base);
-	font-size: calc(0.85em - (var(--depth) - 1) * 0.03em);
+	padding-block: 0.5rem;
+	padding-right: 0.5rem;
 	line-height: 1.3;
-	color: var(--_sleetch-color-muted-foreground);
+	color: var(--_sleetch-color-text);
 	text-decoration: none;
-
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-
+	text-underline-offset: 4px;
 	transition:
-		color var(--_sleetch-transition-duration)
-			var(--_sleetch-transition-timing),
-		border-color var(--_sleetch-transition-duration)
-			var(--_sleetch-transition-timing),
-		background-color var(--_sleetch-transition-duration)
-			var(--_sleetch-transition-timing),
-		transform var(--_sleetch-transition-duration)
-			var(--_sleetch-transition-timing);
+		opacity 200ms,
+		text-decoration-color 200ms;
 }
 
 .link:hover {
-	color: var(--_sleetch-color-text);
+	text-decoration: underline;
 }
 
-.active {
-	border-left-color: var(--_sleetch-color-text-primary);
-	background: color-mix(
-		in srgb,
-		var(--_sleetch-color-text-underline) 35%,
-		transparent
-	);
-	color: var(--_sleetch-color-text);
+.link:focus-visible {
+	border-radius: 2px;
+	outline: 2px solid var(--_sleetch-color-text);
+	outline-offset: 2px;
+}
+
+.link[data-state="current"] {
+	opacity: 1;
+}
+
+.link[data-state="read"] {
+	opacity: 0.75;
+}
+
+.link[data-state="unread"] {
+	opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.link,
+	.eye {
+		transition: none;
+	}
 }

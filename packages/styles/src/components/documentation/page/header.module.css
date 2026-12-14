@@ -1,0 +1,119 @@
+/* The header carries its own chrome, so opt out of the markdown heading/paragraph margins. */
+.default {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	margin: 0 0 1.5rem;
+}
+
+.topline {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.title {
+	margin: 0;
+	font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+	font-weight: var(--_sleetch-font-weight-heading);
+	line-height: 1.15;
+	letter-spacing: -0.015em;
+	color: var(--_sleetch-color-text);
+}
+
+.description {
+	margin: 0;
+	max-width: 60ch;
+	font-size: 1.02rem;
+	line-height: 1.55;
+	color: var(--_sleetch-color-muted-foreground);
+}
+
+.rule {
+	margin: 0.25rem 0 0;
+	border: 0;
+	border-top: 1px solid color-mix(in srgb, var(--_sleetch-color-text) 14%, transparent);
+}
+
+/* ── Actions ───────────────────────────────────────────────────────────── */
+.actions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-shrink: 0;
+}
+
+.primary,
+.shareTrigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	height: 2rem;
+}
+
+.primary {
+	padding: 0 0.75rem;
+	border: 1px solid var(--_sleetch-color-primary);
+	border-radius: var(--_sleetch-radius);
+	background: var(--_sleetch-color-primary);
+	color: var(--_sleetch-color-primary-foreground);
+	font-family: var(--_sleetch-font-base);
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition:
+		filter var(--_sleetch-transition-duration) var(--_sleetch-transition-timing),
+		transform var(--_sleetch-transition-duration) var(--_sleetch-transition-timing);
+}
+
+.primary:hover {
+	filter: brightness(1.06);
+}
+
+.primary:active {
+	transform: scale(0.98);
+}
+
+.primary[data-copied] {
+	background: color-mix(in srgb, var(--_sleetch-color-primary) 12%, transparent);
+	color: color-mix(in oklab, var(--_sleetch-color-primary) 60%, var(--_sleetch-color-text));
+	border-color: color-mix(in srgb, var(--_sleetch-color-primary) 40%, transparent);
+}
+
+.shareTrigger {
+	padding: 0 0.7rem;
+	font-weight: 500;
+}
+
+@media (max-width: 640px) {
+	.title {
+		font-size: 1.6rem;
+	}
+
+	.actions {
+		width: 100%;
+	}
+
+	.primary {
+		flex: 1;
+		justify-content: center;
+	}
+
+	.dropdown,
+	.shareTrigger {
+		flex: 1;
+	}
+
+	.shareTrigger {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.primary {
+		transition: none;
+	}
+}

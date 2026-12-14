@@ -26,6 +26,7 @@
         "@react-router/node": "8.3.0",
         "@react-router/serve": "8.3.0",
         "@sleetch/client": "workspace:*",
+        "@sleetch/core": "workspace:*",
         "@sleetch/react": "workspace:*",
         "@sleetch/server": "workspace:*",
         "@sleetch/vite": "workspace:*",

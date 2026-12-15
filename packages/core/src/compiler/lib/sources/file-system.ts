@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import z from 'zod';
 import type { category, page } from '@/compiler/types/routing';
+import { file_system_source_schema } from '@/configuration/lib/schemas/sources/file-system';
 
 import type { file_info } from '@/compiler/types/watcher';
 import { DATA_PAGE_NAME, INDEX_PAGE_NAME, PAGES_CACHE_FOLDER } from '@/compiler/utils/constants';
@@ -14,7 +15,7 @@ import { generate_page_module } from '../generators/page';
 import type { sleetch_router } from '../router';
 import { sleetch_source } from '../source';
 
-export type configuration_file_system_source = z.infer<typeof sleetch_file_system_source.configuration_schema>;
+export type configuration_file_system_source = z.infer<typeof file_system_source_schema>;
 export type file_system_content = {
 	source_id: string;
 	type: configuration_file_system_source['type'];
@@ -23,11 +24,7 @@ export type file_system_content = {
 export type file_system_tree_object = page<file_system_content> | category<file_system_tree_object, file_system_content>;
 
 export class sleetch_file_system_source extends sleetch_source<file_system_tree_object, file_system_content, configuration_file_system_source> {
-	static configuration_schema = z.object({
-		type: z.literal('file-system'),
-		language: z.string().optional(),
-		path: z.string(),
-	});
+	static configuration_schema = file_system_source_schema;
 
 	constructor(configuration: {
 		source: configuration_file_system_source;

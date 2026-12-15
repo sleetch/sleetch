@@ -10,6 +10,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import z from "zod";
 import type { category, page } from "@/compiler/types/routing";
+import { git_file_system_source_schema } from "@/configuration/lib/schemas/sources/git-file-system";
 import type { file_info } from "@/compiler/types/watcher";
 import {
 	DATA_PAGE_NAME,
@@ -34,9 +35,7 @@ const execFileAsync = promisify(execFile);
 
 const GIT_POLL_INTERVAL_MS = 15_000;
 
-export type configuration_git_file_system_source = z.infer<
-	typeof sleetch_git_file_system_source.configuration_schema
->;
+export type configuration_git_file_system_source = z.infer<typeof git_file_system_source_schema>;
 export type git_file_system_content = {
 	source_id: string;
 	type: configuration_git_file_system_source["type"];
@@ -51,13 +50,7 @@ export class sleetch_git_file_system_source extends sleetch_source<
 	git_file_system_content,
 	configuration_git_file_system_source
 > {
-	static configuration_schema = z.object({
-		type: z.literal("git-file-system"),
-		url: z.string(),
-		secret: z.string().optional(),
-		language: z.string().optional(),
-		branch: z.string().optional(),
-	});
+	static configuration_schema = git_file_system_source_schema;
 
 	private readonly branch: string;
 

@@ -1,13 +1,12 @@
 import z from "zod";
 import type { category, page } from "@/compiler/types/routing";
+import { cloud_source_schema } from "@/configuration/lib/schemas/sources/cloud";
 
 import type { sleetch_events_emitter } from "../emitter";
 import type { sleetch_router } from "../router";
 import { sleetch_source } from "../source";
 
-export type configuration_cloud_source = z.infer<
-	typeof sleetch_cloud_source.configuration_schema
->;
+export type configuration_cloud_source = z.infer<typeof cloud_source_schema>;
 export type cloud_content = {
 	source_id: string;
 	type: configuration_cloud_source["type"];
@@ -21,11 +20,7 @@ export class sleetch_cloud_source extends sleetch_source<
 	cloud_content,
 	configuration_cloud_source
 > {
-	static configuration_schema = z.object({
-		type: z.literal("cloud"),
-		server: z.string(),
-		secret: z.string(),
-	});
+	static configuration_schema = cloud_source_schema;
 
 	constructor(configuration: {
 		source: configuration_cloud_source;

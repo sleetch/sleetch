@@ -17,6 +17,27 @@
 	--sleetch-color-muted: var(--muted);
 	--sleetch-color-border: var(--border);
 	--sleetch-color-blockquote-border: var(--primary);
+	--sleetch-color-sidebar: var(--sidebar);
+
+	--sleetch-syntax-keyword: var(--syntax-keyword);
+	--sleetch-syntax-string: var(--syntax-string);
+	--sleetch-syntax-comment: var(--syntax-comment);
+	--sleetch-syntax-function: var(--syntax-function);
+	--sleetch-syntax-number: var(--syntax-number);
+	--sleetch-syntax-built-in: var(--syntax-built-in);
+	--sleetch-syntax-variable: var(--syntax-variable);
+	--sleetch-syntax-operator: var(--syntax-operator);
+	--sleetch-syntax-punctuation: var(--syntax-punctuation);
+	--sleetch-syntax-class: var(--syntax-class);
+	--sleetch-syntax-tag: var(--syntax-tag);
+	--sleetch-syntax-attr: var(--syntax-attr);
+	--sleetch-syntax-title: var(--syntax-title);
+	--sleetch-syntax-literal: var(--syntax-literal);
+	--sleetch-syntax-meta: var(--syntax-meta);
+	--sleetch-syntax-deletion: var(--syntax-deletion);
+	--sleetch-syntax-addition: var(--syntax-addition);
+	--sleetch-syntax-emphasis: var(--syntax-emphasis);
+	--sleetch-syntax-strong: var(--syntax-strong);
 }
 
 @theme inline {

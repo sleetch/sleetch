@@ -40,7 +40,6 @@ type category_node = Extract<tree_object, { type: 'category' }>;
 /* ── Helpers ──────────────────────────────────────────────────────────── */
 
 function getOrder(node: tree_object): number {
-	if (node.type === 'data') return Number.POSITIVE_INFINITY;
 	return (node.frontmatter as { order?: number } | undefined)?.order ?? Number.POSITIVE_INFINITY;
 }
 

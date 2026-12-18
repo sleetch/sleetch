@@ -6,9 +6,10 @@
 	--sb-accent: var(--_sleetch-color-primary);
 	--sb-muted: color-mix(in srgb, var(--sb-text) 58%, transparent);
 	--sb-faint: color-mix(in srgb, var(--sb-text) 42%, transparent);
-	--sb-line: color-mix(in srgb, var(--sb-text) 16%, transparent);
+	--sb-line: var(--_sleetch-color-border);
 	--sb-active-text: color-mix(in oklab, var(--sb-accent) 60%, var(--sb-text));
 	--sb-active-bg: color-mix(in srgb, var(--sb-accent) 12%, transparent);
+	--sb-bg: var(--_sleetch-color-sidebar); /* overridable rail surface */
 
 	--sb-row: 2rem; /* height of one row */
 	--sb-indent: 1.1rem; /* how far each level steps right */
@@ -22,6 +23,7 @@
 	height: calc(100dvh - var(--_sleetch-header-height));
 	padding: 1.75rem 1rem 2rem 1rem;
 	border-right: 1px solid var(--sb-line);
+	background: var(--sb-bg);
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	color: var(--sb-text);
@@ -181,9 +183,9 @@
 	transform: none;
 }
 
-/* Knocks the background out behind the flower so its face stays legible. */
+/* Knocks the rail out behind the flower so its face stays legible. */
 .halo {
-	fill: var(--_sleetch-color-background);
+	fill: var(--sb-bg);
 }
 
 .petal,

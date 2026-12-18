@@ -11,6 +11,10 @@
 	--_sleetch-color-muted: var(--sleetch-color-muted, oklch(0.269 0 0));
 	--_sleetch-color-border: var(--sleetch-color-border, oklch(1 0 0 / 10%));
 	--_sleetch-color-blockquote-border: var(--sleetch-color-blockquote-border, oklch(0.488 0.243 264.376));
+	--_sleetch-color-sidebar: var(
+		--sleetch-color-sidebar,
+		color-mix(in srgb, var(--_sleetch-color-text) 3%, var(--_sleetch-color-card))
+	);
 	--_sleetch-syntax-keyword: var(--sleetch-syntax-keyword, #7bc193);
 	--_sleetch-syntax-string: var(--sleetch-syntax-string, #d4a76a);
 	--_sleetch-syntax-comment: var(--sleetch-syntax-comment, #6a6a6a);

@@ -47,10 +47,23 @@ function interp(xs: number[], ys: number[], x: number) {
 	return ys[i] + (ys[i + 1] - ys[i]) * t;
 }
 
+/**
+ * Turns raw heading levels into a continuous hierarchy: a heading is at most
+ * one lane deeper than its closest shallower ancestor, whatever levels the author used.
+ * h2 → h4 → h3 gives 0 → 1 → 1, and h4 → h2 gives 0 → 0.
+ */
 function depthsOf(toc: TocItem[]) {
-	if (toc.length === 0) return [];
-	const base = Math.min(...toc.map((item) => item.level));
-	return toc.map((item) => Math.max(item.level - base, 0));
+	const stack: { level: number; depth: number }[] = [];
+
+	return toc.map((item) => {
+		// Pop everything that is not a strict ancestor of this heading.
+		while (stack.length && stack[stack.length - 1].level >= item.level) stack.pop();
+
+		const depth = stack.length ? stack[stack.length - 1].depth + 1 : 0;
+		stack.push({ level: item.level, depth });
+
+		return depth;
+	});
 }
 
 /** Builds the rail: straight runs with a rounded diagonal kink in the gap wherever the level changes. */

@@ -23,7 +23,8 @@
 	--chart-3: oklch(0.541 0.281 293.009);
 	--chart-4: oklch(0.491 0.27 292.581);
 	--chart-5: oklch(0.432 0.232 292.759);
-	--sidebar: oklch(0.985 0 0);
+	/* Sidebar rail surface — soft cream. Tweak L / C / H here to taste. */
+	--sidebar: oklch(97% 0 0);
 	--sidebar-foreground: oklch(0.145 0 0);
 	--sidebar-primary: oklch(0.205 0 0);
 	--sidebar-primary-foreground: oklch(0.985 0 0);
@@ -31,6 +32,27 @@
 	--sidebar-accent-foreground: oklch(0.205 0 0);
 	--sidebar-border: oklch(0.922 0 0);
 	--sidebar-ring: oklch(0.708 0 0);
+
+	/* Syntax (light) — tuned for contrast on the near-white surface. */
+	--syntax-keyword: oklch(0.46 0.19 285);
+	--syntax-string: oklch(0.46 0.12 150);
+	--syntax-comment: oklch(0.55 0.015 262.9);
+	--syntax-function: oklch(0.47 0.135 255);
+	--syntax-number: oklch(0.5 0.105 55);
+	--syntax-built-in: oklch(0.47 0.085 220);
+	--syntax-variable: oklch(0.25 0.01 262.9);
+	--syntax-operator: oklch(0.45 0.012 262.9);
+	--syntax-punctuation: oklch(0.52 0.012 262.9);
+	--syntax-class: oklch(0.47 0.085 80);
+	--syntax-tag: oklch(0.47 0.16 20);
+	--syntax-attr: oklch(0.47 0.085 80);
+	--syntax-title: oklch(0.47 0.135 255);
+	--syntax-literal: oklch(0.5 0.105 55);
+	--syntax-meta: oklch(0.55 0.015 262.9);
+	--syntax-deletion: oklch(0.5 0.19 22);
+	--syntax-addition: oklch(0.46 0.12 150);
+	--syntax-emphasis: oklch(0.22 0.012 262.9);
+	--syntax-strong: oklch(0.22 0.012 262.9);
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -54,7 +76,8 @@
 	--border: oklch(1 0 0 / 10%);
 	--input: oklch(1 0 0 / 15%);
 	--ring: oklch(0.556 0 0);
-	--sidebar: oklch(0.205 0 0);
+	/* Sidebar rail surface — warm dark to match the cream light rail. */
+	--sidebar: oklch(0.1591 0 0);
 	--sidebar-foreground: oklch(0.985 0 0);
 	--sidebar-primary: oklch(0.488 0.243 264.376);
 	--sidebar-primary-foreground: oklch(0.985 0 0);
@@ -62,6 +85,27 @@
 	--sidebar-accent-foreground: oklch(0.985 0 0);
 	--sidebar-border: oklch(1 0 0 / 10%);
 	--sidebar-ring: oklch(0.556 0 0);
+
+	/* Syntax (dark) — the base palette the product shipped with. */
+	--syntax-keyword: #7bc193;
+	--syntax-string: #d4a76a;
+	--syntax-comment: #6a6a6a;
+	--syntax-function: #82aaff;
+	--syntax-number: #c792ea;
+	--syntax-built-in: #82aaff;
+	--syntax-variable: #eaeaea;
+	--syntax-operator: #9a9a9a;
+	--syntax-punctuation: #9a9a9a;
+	--syntax-class: #ffcb6b;
+	--syntax-tag: #7bc193;
+	--syntax-attr: #82aaff;
+	--syntax-title: #82aaff;
+	--syntax-literal: #c792ea;
+	--syntax-meta: #6a6a6a;
+	--syntax-deletion: #f07178;
+	--syntax-addition: #7bc193;
+	--syntax-emphasis: #eaeaea;
+	--syntax-strong: #eaeaea;
 }
 
 ::view-transition-old(root),

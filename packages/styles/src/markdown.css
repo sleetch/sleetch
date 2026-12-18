@@ -214,6 +214,7 @@
 	border-radius: var(--_sleetch-radius);
 	border: var(--_sleetch-hr-height) solid var(--_sleetch-color-border);
 	background: var(--_sleetch-color-background);
+	display: block;
 	overflow-x: auto;
 }
 
@@ -449,6 +450,8 @@
 	user-select: none;
 	text-align: left;
 	box-shadow: var(--_sleetch-twoslash-popup-shadow);
+	max-width: min(36rem, calc(100vw - 2rem));
+	white-space: normal;
 }
 
 .sleetch-markdown .twoslash .twoslash-query-persisted .twoslash-popup-container:not(.no-sleetch-markdown *) {
@@ -496,9 +499,15 @@
 .sleetch-markdown .twoslash .twoslash-popup-code:not(.no-sleetch-markdown *) {
 	font-family: var(--_sleetch-twoslash-code-font);
 	font-size: var(--_sleetch-twoslash-code-font-size);
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	white-space: pre;
 }
 
 .sleetch-markdown .twoslash .twoslash-popup-docs:not(.no-sleetch-markdown *) {
+	white-space: normal;
+	overflow-wrap: break-word;
 	color: var(--_sleetch-twoslash-docs-color);
 	font-family: var(--_sleetch-twoslash-docs-font);
 	font-size: 0.8em;
@@ -544,6 +553,8 @@
 	margin: 0.2em 0;
 	min-width: 100%;
 	width: max-content;
+	max-width: 100%;
+	box-sizing: border-box;
 }
 
 .sleetch-markdown .twoslash .twoslash-error-line.twoslash-error-level-warning {
@@ -671,6 +682,8 @@
 	gap: 0.3em;
 	min-width: 100%;
 	width: max-content;
+	max-width: 100%;
+	box-sizing: border-box;
 }
 
 .sleetch-markdown .twoslash .twoslash-tag-line .twoslash-tag-icon {
@@ -707,4 +720,26 @@
    Twoslash examples are short, so let the popups escape the box entirely. */
 .sleetch-markdown pre.shiki.twoslash {
 	overflow: visible;
+}
+
+/* Wide display equations scroll inside their own box instead of widening the page. */
+.sleetch-markdown .katex-display:not(.no-sleetch-markdown *) {
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+
+@media (max-width: 768px) {
+	.sleetch-markdown pre.shiki.twoslash {
+		position: relative;
+	}
+
+	.sleetch-markdown .twoslash .twoslash-hover {
+		position: static;
+	}
+
+	.sleetch-markdown .twoslash .twoslash-popup-container {
+		left: 0;
+		max-width: 100%;
+	}
 }

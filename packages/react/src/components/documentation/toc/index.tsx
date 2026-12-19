@@ -139,6 +139,7 @@ export function DocumentationToc({
 		const parts = (name: string) => svg.querySelectorAll<SVGElement>(`[data-part="${name}"]`);
 		const track = part('track') as SVGPathElement;
 		const fill = part('fill') as SVGPathElement;
+		const glow = part('glow') as SVGPathElement;
 		const mascot = part('mascot');
 		const body = part('body');
 		const petals = part('petals');
@@ -150,7 +151,8 @@ export function DocumentationToc({
 		const rows = Array.from(list.children) as HTMLLIElement[];
 		const links = rows.map((li) => li.firstElementChild as HTMLElement);
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-		const lineOffset = () => topOffset + window.innerHeight * READING_LINE;
+		let viewportH = window.innerHeight;
+		const lineOffset = () => topOffset + viewportH * READING_LINE;
 
 		const xs = [PAD + depths[0] * LANE, ...depths.map((d) => PAD + d * LANE), PAD + depths[n - 1] * LANE];
 		const indices = range(n + 2);
@@ -158,53 +160,137 @@ export function DocumentationToc({
 		let ys: number[] = [];
 		let docTops: number[] = [];
 		let prefix: number[] = [];
+		let rowTops: number[] = [];
+		let rowBottoms: number[] = [];
 		let height = 0;
 		let total = 0;
+		let railKey = '';
+		let sampleXs: number[] = [];
+		let sampleYs: number[] = [];
+		let lastDocHeight = -1;
 
 		let target = 0;
 		let current = 0;
 		let velocity = 0;
 		let raf = 0;
+		let docRaf = 0;
 		let lastTime = 0;
 		let currentIndex = -1;
 		let lastLook = NaN;
+		let lastDash = '';
+		let lastMascot = '';
+		let lastBody = '';
+		let lastPetals = '';
 		const states: string[] = [];
 
-		const measure = () => {
-			height = list.offsetHeight;
-			ys = [0, ...rows.map((li) => li.offsetTop + li.offsetHeight / 2), height];
+		/** Rail geometry: runs on resize and TOC list changes only, never on a scroll frame. */
+		const measureRail = () => {
+			const nextHeight = list.offsetHeight;
+			const nextYs: number[] = [0];
+			const nextTops: number[] = [];
+			const nextBottoms: number[] = [];
+			for (const li of rows) {
+				const top = li.offsetTop;
+				const bottom = top + li.offsetHeight;
+				nextTops.push(top);
+				nextBottoms.push(bottom);
+				nextYs.push(top + li.offsetHeight / 2);
+			}
+			nextYs.push(nextHeight);
+
+			const key = `${nextHeight}|${nextYs.join(',')}`;
+			if (key === railKey) return;
+			railKey = key;
+			height = nextHeight;
+			ys = nextYs;
+			rowTops = nextTops;
+			rowBottoms = nextBottoms;
 			svg.setAttribute('height', String(height));
 
 			const rail = buildRail(xs, ys);
-			prefix = rail.prefix;
-			total = prefix[n + 1];
 			track.setAttribute('d', rail.d);
 			fill.setAttribute('d', rail.d);
+			glow.setAttribute('d', rail.d);
 
+			// Single geometry pass per measure: total length plus a point lookup table,
+			// so render() never calls the slow getPointAtLength() on a frame.
+			total = fill.getTotalLength();
+			const scale = total / (rail.prefix[n + 1] || 1);
+			prefix = rail.prefix.map((v) => v * scale);
+
+			const count = Math.max(2, Math.min(600, Math.ceil(total / 3)));
+			sampleXs = new Array(count);
+			sampleYs = new Array(count);
+			for (let i = 0; i < count; i++) {
+				const pt = fill.getPointAtLength((i / (count - 1)) * total);
+				sampleXs[i] = pt.x;
+				sampleYs[i] = pt.y;
+			}
+		};
+
+		/** Heading positions: re-measured on resize and when the document height changes. */
+		const measureDoc = () => {
 			let prev = 0;
-			docTops = [0];
+			const next: number[] = [0];
 			for (const item of toc) {
 				const el = document.getElementById(item.id);
 				prev = Math.max(el ? el.getBoundingClientRect().top + window.scrollY : prev, prev + 1);
-				docTops.push(prev);
+				next.push(prev);
 			}
-			docTops.push(Math.max(document.documentElement.scrollHeight - window.innerHeight + lineOffset(), prev + 1));
+			const docHeight = document.documentElement.scrollHeight;
+			next.push(Math.max(docHeight - viewportH + lineOffset(), prev + 1));
+			docTops = next;
+			lastDocHeight = docHeight;
+		};
+
+		/** Point on the rail at a given length, interpolated from the sample table. */
+		const pointAt = (len: number) => {
+			const last = sampleXs.length - 1;
+			const t = clamp(len / total, 0, 1) * last;
+			const i = Math.min(Math.floor(t), last - 1);
+			const f = t - i;
+			return {
+				x: sampleXs[i] + (sampleXs[i + 1] - sampleXs[i]) * f,
+				y: sampleYs[i] + (sampleYs[i + 1] - sampleYs[i]) * f,
+			};
 		};
 
 		const computeTarget = () => interp(docTops, indices, window.scrollY + lineOffset());
 
 		const render = (p: number) => {
-			if (height === 0) return;
+			if (height === 0 || total === 0) return;
 			const len = clamp(interp(indices, prefix, p), 0, total - 0.01);
 
-			fill.style.strokeDasharray = `${len.toFixed(1)} ${(total + 20).toFixed(1)}`;
-			const pt = fill.getPointAtLength(len);
-			mascot.setAttribute('transform', `translate(${pt.x.toFixed(2)} ${pt.y.toFixed(2)})`);
+			// Reads happen before any writes, so a frame never forces a reflow.
+			const navScrollTop = nav.scrollTop;
+			const navClientHeight = nav.clientHeight;
+
+			const dash = `${len.toFixed(1)} ${(total + 20).toFixed(1)}`;
+			if (dash !== lastDash) {
+				lastDash = dash;
+				fill.style.strokeDasharray = dash;
+				glow.style.strokeDasharray = dash;
+			}
+
+			const pt = pointAt(len);
+			const mascotTransform = `translate(${pt.x.toFixed(2)} ${pt.y.toFixed(2)})`;
+			if (mascotTransform !== lastMascot) {
+				lastMascot = mascotTransform;
+				mascot.setAttribute('transform', mascotTransform);
+			}
 
 			if (!reduceMotion.matches) {
 				const stretch = 1 + clamp(Math.abs(velocity) * 0.05, 0, 0.28);
-				body.setAttribute('transform', `scale(${(1 / stretch).toFixed(3)} ${stretch.toFixed(3)})`);
-				petals.setAttribute('transform', `rotate(${(len * ROLL).toFixed(1)})`);
+				const bodyTransform = `scale(${(1 / stretch).toFixed(3)} ${stretch.toFixed(3)})`;
+				if (bodyTransform !== lastBody) {
+					lastBody = bodyTransform;
+					body.setAttribute('transform', bodyTransform);
+				}
+				const petalsTransform = `rotate(${(len * ROLL).toFixed(1)})`;
+				if (petalsTransform !== lastPetals) {
+					lastPetals = petalsTransform;
+					petals.setAttribute('transform', petalsTransform);
+				}
 			}
 
 			const look = +(clamp(velocity * 0.35, -1, 1) * 1.3).toFixed(2);
@@ -237,11 +323,11 @@ export function DocumentationToc({
 				);
 			}
 
-			const top = rows[now].offsetTop;
-			const bottom = top + rows[now].offsetHeight;
-			if (top < nav.scrollTop) nav.scrollTo({ top: top - 16, behavior: 'smooth' });
-			else if (bottom > nav.scrollTop + nav.clientHeight) {
-				nav.scrollTo({ top: bottom - nav.clientHeight + 16, behavior: 'smooth' });
+			const top = rowTops[now];
+			const bottom = rowBottoms[now];
+			if (top < navScrollTop) nav.scrollTo({ top: top - 16, behavior: 'smooth' });
+			else if (bottom > navScrollTop + navClientHeight) {
+				nav.scrollTo({ top: bottom - navClientHeight + 16, behavior: 'smooth' });
 			}
 		};
 
@@ -274,7 +360,9 @@ export function DocumentationToc({
 		};
 
 		const onResize = () => {
-			measure();
+			viewportH = window.innerHeight;
+			measureRail();
+			measureDoc();
 			retarget();
 		};
 
@@ -296,13 +384,24 @@ export function DocumentationToc({
 			window.scrollTo({ top: interp(ys, docTops, y) - lineOffset(), behavior: 'instant' });
 		};
 
-		measure();
+		measureRail();
+		measureDoc();
 		target = current = computeTarget();
 		render(current);
 
 		const ac = new AbortController();
 		const { signal } = ac;
-		window.addEventListener('scroll', retarget, { passive: true, signal });
+		let lastScrollY = window.scrollY;
+		window.addEventListener(
+			'scroll',
+			() => {
+				const y = window.scrollY;
+				if (y === lastScrollY) return;
+				lastScrollY = y;
+				retarget();
+			},
+			{ passive: true, signal },
+		);
 		window.addEventListener('resize', onResize, { signal });
 		gutter.addEventListener(
 			'pointerdown',
@@ -318,14 +417,30 @@ export function DocumentationToc({
 			gutter.addEventListener(type, () => (scrubbing = false), { signal });
 		}
 
-		const resizeObserver = new ResizeObserver(onResize);
+		const resizeObserver = new ResizeObserver(() => {
+			measureRail();
+			retarget();
+		});
 		resizeObserver.observe(list);
-		resizeObserver.observe(document.documentElement);
+
+		// Document height changes (images, fonts, expanded blocks) shift the headings.
+		// Re-measure them in a rAF, never inside the observer callback itself.
+		const docObserver = new ResizeObserver(() => {
+			if (document.documentElement.scrollHeight === lastDocHeight) return;
+			cancelAnimationFrame(docRaf);
+			docRaf = requestAnimationFrame(() => {
+				measureDoc();
+				retarget();
+			});
+		});
+		docObserver.observe(document.documentElement);
 
 		return () => {
 			ac.abort();
 			resizeObserver.disconnect();
+			docObserver.disconnect();
 			cancelAnimationFrame(raf);
+			cancelAnimationFrame(docRaf);
 			clearTimeout(blinkTimer);
 			clearTimeout(openTimer);
 		};
@@ -340,29 +455,11 @@ export function DocumentationToc({
 			<h3 className={styles.title}>{title}</h3>
 			<nav ref={navRef} aria-label={title} className={styles.nav}>
 				<div className={styles.relative}>
-					<div
-						ref={gutterRef}
-						aria-hidden="true"
-						className={styles.gutter}
-						style={{ width: svgWidth }}
-					>
+					<div ref={gutterRef} aria-hidden="true" className={styles.gutter} style={{ width: svgWidth }}>
 						<svg ref={svgRef} width={svgWidth} height={0} className={styles.svg}>
-							<path
-								data-part="track"
-								fill="none"
-								stroke="currentColor"
-								strokeOpacity={0.18}
-								strokeWidth={1.5}
-								strokeLinejoin="round"
-							/>
-							<path
-								data-part="fill"
-								fill="none"
-								stroke={accent}
-								strokeWidth={2}
-								strokeLinejoin="round"
-								style={{ filter: `drop-shadow(0 0 3px color-mix(in srgb, ${accent} 55%, transparent))` }}
-							/>
+							<path data-part="track" fill="none" stroke="currentColor" strokeOpacity={0.18} strokeWidth={1.5} strokeLinejoin="round" />
+							<path data-part="glow" fill="none" stroke={accent} strokeWidth={6} strokeOpacity={0.16} strokeLinecap="round" strokeLinejoin="round" />
+							<path data-part="fill" fill="none" stroke={accent} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
 							<g data-part="mascot">
 								<circle data-part="pulse" r={10} fill="none" stroke={accent} strokeWidth={1.5} opacity={0} />
 								<g data-part="body">

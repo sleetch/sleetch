@@ -211,15 +211,22 @@
 	overflow-x: auto;
 }
 
+/* The wrapper owns the frame and the scroll: Chrome drops a table's own border
+   inside a scroll container when border-collapse is collapse, and border-radius
+   never applies to collapsed borders (Firefox renders them square). A plain div
+   frame is reliable in every browser; the table keeps only the inner row lines. */
+.sleetch-markdown .sleetch-markdown-table:not(.no-sleetch-markdown *) {
+	margin: var(--_sleetch-margin-paragraph);
+	border: var(--_sleetch-hr-height) solid var(--_sleetch-color-border);
+	border-radius: var(--_sleetch-radius);
+	background: var(--_sleetch-color-background);
+}
+
 .sleetch-markdown table:not(.no-sleetch-markdown *) {
 	width: 100%;
 	max-width: 100%;
 	border-collapse: collapse;
 	border-spacing: 0;
-	margin: var(--_sleetch-margin-paragraph);
-	overflow: hidden;
-	border-radius: var(--_sleetch-radius);
-	border: var(--_sleetch-hr-height) solid var(--_sleetch-color-border);
 	background: var(--_sleetch-color-background);
 	display: table;
 }

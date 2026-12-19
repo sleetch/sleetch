@@ -1,8 +1,7 @@
 .default {
 	color: var(--_sleetch-color-text);
 	height: var(--_sleetch-header-height);
-	background-color: color-mix(in srgb, var(--_sleetch-color-card) 30%, transparent);
-	backdrop-filter: blur(15px);
+	background-color: var(--_sleetch-color-card);
 	border-bottom: 1px solid var(--_sleetch-color-border);
 	position: sticky;
 	top: 0;

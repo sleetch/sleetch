@@ -5,6 +5,8 @@ import { run } from '@mdx-js/mdx';
 import type { page_module } from '@sleetch/core/compiler';
 import type { MDXComponents } from 'mdx/types';
 import * as runtime from 'react/jsx-runtime';
+import { Slot, Slots } from '../../slots';
+import { Tab, Tabs } from '../../tabs';
 
 const mdxCache = new Map<string, ReturnType<typeof compileMDX>>();
 
@@ -63,7 +65,7 @@ export function PageContent({ page, components, baseUrl }: { page: page_module['
 
 	return (
 		<div className="sleetch-markdown" onClick={handleCopyCode}>
-			<Content baseUrl={baseUrl} components={components} />
+			<Content baseUrl={baseUrl} components={{ Slot, Slots, Tab, Tabs, ...components }} />
 		</div>
 	);
 }

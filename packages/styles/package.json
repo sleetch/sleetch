@@ -30,6 +30,8 @@
 		"./components/select.module.css": "./src/components/select.module.css",
 		"./components/button.module.css": "./src/components/button.module.css",
 		"./components/dropdown.module.css": "./src/components/dropdown.module.css",
-		"./components/spinner.module.css": "./src/components/spinner.module.css"
+		"./components/spinner.module.css": "./src/components/spinner.module.css",
+		"./components/slots.module.css": "./src/components/slots.module.css",
+		"./components/tabs.module.css": "./src/components/tabs.module.css"
 	}
 }

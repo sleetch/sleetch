@@ -1,0 +1,66 @@
+.root {
+	margin: -0.5em 0 0.75em;
+	padding: 0.5rem;
+	border: var(--_sleetch-hr-height) solid var(--_sleetch-color-border);
+	border-radius: var(--_sleetch-radius);
+	background: var(--_sleetch-color-secondary);
+}
+
+.list {
+	display: flex;
+	align-items: flex-end;
+	gap: 0.25rem;
+	overflow-x: auto;
+	overflow-y: hidden;
+	margin-bottom: 0.5rem;
+	border-bottom: var(--_sleetch-hr-height) solid var(--_sleetch-color-border);
+	scrollbar-width: thin;
+}
+
+.tab {
+	flex-shrink: 0;
+	margin-bottom: calc(var(--_sleetch-hr-height) * -1);
+	padding: 0.25rem 0.75rem;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	color: var(--_sleetch-color-muted-foreground);
+	font-family: var(--_sleetch-font-base);
+	font-size: var(--_sleetch-font-size-small);
+	line-height: var(--_sleetch-line-height);
+	cursor: pointer;
+	transition:
+		color var(--_sleetch-transition-duration) var(--_sleetch-transition-timing),
+		background-color var(--_sleetch-transition-duration) var(--_sleetch-transition-timing),
+		border-color var(--_sleetch-transition-duration) var(--_sleetch-transition-timing);
+}
+
+.tab:hover {
+	background: var(--_sleetch-color-muted);
+	color: var(--_sleetch-color-text);
+}
+
+.tab[aria-selected="true"] {
+	border-bottom-color: var(--_sleetch-color-text-primary);
+	color: var(--_sleetch-color-text-primary);
+}
+
+.tab:focus-visible {
+	outline: 2px solid var(--_sleetch-color-primary);
+	outline-offset: -2px;
+}
+
+.panel[hidden] {
+	display: none;
+}
+
+/* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules global selector */
+.root .panel > :global(.sleetch-code-block) {
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tab {
+		transition: none;
+	}
+}

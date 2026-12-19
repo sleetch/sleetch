@@ -16,6 +16,10 @@ export { DocumentationTocContent } from './components/documentation/toc/content'
 export type { DropdownItem, DropdownProps } from './components/dropdown';
 export { Dropdown } from './components/dropdown';
 export { File, FileSystem, Folder } from './components/file-system';
+export type { SlotProps, SlotsProps } from './components/slots';
+export { Slot, Slots } from './components/slots';
 export { Spinner } from './components/spinner';
+export type { TabProps, TabsProps } from './components/tabs';
+export { Tab, Tabs } from './components/tabs';
 export { DocumentationProvider, useDocumentationContext } from './contexts/documentation';
 export { defineBook, defineStory } from './story';

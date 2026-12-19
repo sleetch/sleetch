@@ -21,6 +21,7 @@ export const rehype_shiki_plugin: Plugin<[], Root> = () => {
 			targets.map(async ({ pre, code }) => {
 				const class_name = (code.properties?.className as string[] | undefined)?.join(' ') ?? '';
 				const lang = (class_name.match(/language-(\S+)/)?.[1] || 'text') as BundledLanguage;
+				if (lang === 'math') return; // KaTeX renders math blocks.
 				let raw = hast_to_string(code);
 				const meta = (code.data as any)?.meta ?? '';
 				if (raw.endsWith('\n')) raw = raw.slice(0, -1);

@@ -23,13 +23,13 @@ export function CustomDocumentationHeader() {
           </Button>
         </Link>
 
-        <Link to={'https://discord.gg/UuJMtFvpX4'} rel={'_blank'}>
+        <Link to={'https://discord.gg/UuJMtFvpX4'} rel={'_blank'} aria-label="Discord">
           <Button className="aspect-square p-1.5!">
             <Discord className="size-5 fill-foreground" />
           </Button>
         </Link>
 
-        <Link to={'https://github.com/sleetch/sleetch'} rel={'_blank'}>
+        <Link to={'https://github.com/sleetch/sleetch'} rel={'_blank'} aria-label="GitHub">
           <Button className="aspect-square p-1.5!">
             <Github className="size-5 fill-foreground" />
           </Button>

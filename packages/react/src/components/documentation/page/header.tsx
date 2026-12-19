@@ -1,3 +1,4 @@
+import { ClaudeIcon, OpenaiIcon } from '@dev.icons/react/mono';
 import type { page_module } from '@sleetch/core/compiler';
 import styles from '@sleetch/styles/components/documentation/page/header.module.css';
 import clsx from 'clsx';
@@ -56,19 +57,6 @@ const LinkIcon = () => (
 	<Icon>
 		<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />
 		<path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
-	</Icon>
-);
-
-const ClaudeIcon = () => (
-	<Icon>
-		<path d="M12 3v18M3 8l18 8M3 16l18-8" />
-	</Icon>
-);
-
-const ChatGPTIcon = () => (
-	<Icon>
-		<circle cx="12" cy="12" r="9" />
-		<path d="M12 8v4l3 2" />
 	</Icon>
 );
 
@@ -151,14 +139,14 @@ export function PageHeader({ page, raw, shareUrl, llmsUrl = '/llms.txt', classNa
 			key: 'claude',
 			label: 'Ask in Claude',
 			description: 'Open a chat pre-filled with this page',
-			icon: <ClaudeIcon />,
+			icon: <ClaudeIcon size={16} aria-hidden="true" />,
 			onClick: () => askIn('claude'),
 		},
 		{
 			key: 'chatgpt',
 			label: 'Ask in ChatGPT',
 			description: 'Open a chat pre-filled with this page',
-			icon: <ChatGPTIcon />,
+			icon: <OpenaiIcon size={16} aria-hidden="true" />,
 			onClick: () => askIn('chatgpt'),
 		},
 		{

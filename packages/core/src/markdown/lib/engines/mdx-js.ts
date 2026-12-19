@@ -1,6 +1,7 @@
 import { compile } from '@mdx-js/mdx';
 import type { PluggableList } from 'unified';
 import { get_configuration } from '@/configuration';
+import { rehype_code_copy_plugin } from '@/markdown/lib/plugins/rehype/code-copy';
 import { rehype_table_wrapper_plugin } from '@/markdown/lib/plugins/rehype/table';
 import { remark_anchors_plugin } from '@/markdown/lib/plugins/remark/anchors';
 import { remark_gfm_plugin } from '@/markdown/lib/plugins/remark/gfm';
@@ -24,6 +25,7 @@ export const mdx_js: parser = async (content: string) => {
 		remarkPlugins.push([remark_math_plugin]);
 		rehypePlugins.push([rehype_katex_plugin]);
 	}
+	rehypePlugins.push([rehype_code_copy_plugin]);
 	const compiled = await compile(content, {
 		outputFormat: 'function-body',
 		//	baseUrl: pathToFileURL(`${ROOT_FOLDER}/`).href,

@@ -176,6 +176,7 @@
       "name": "@sleetch/react",
       "version": "1.0.12",
       "dependencies": {
+        "@dev.icons/react": "^1.4.0",
         "@mdx-js/mdx": "^3.1.1",
         "@sleetch/client": "workspace:*",
         "clsx": "^2.1.1",
@@ -429,6 +430,8 @@
     "@changesets/types": ["@changesets/types@6.1.0", "", {}, "sha512-rKQcJ+o1nKNgeoYRHKOS07tAMNd3YSN0uHaJOZYjBAgxfV7TUE7JE+z4BzZdQwb5hKaYbayKN5KrYV7ODb2rAA=="],
 
     "@changesets/write": ["@changesets/write@0.4.0", "", { "dependencies": { "@changesets/types": "^6.1.0", "fs-extra": "^7.0.1", "human-id": "^4.1.1", "prettier": "^2.7.1" } }, "sha512-CdTLvIOPiCNuH71pyDu3rA+Q0n65cmAbXnwWH84rKGiFumFzkmHNT8KHTMEchcxN+Kl8I54xGUhJ7l3E7X396Q=="],
+
+    "@dev.icons/react": ["@dev.icons/react@1.4.0", "", { "peerDependencies": { "react": ">= 16.8", "react-dom": ">= 16.8" } }, "sha512-dzi7S+bNWJN5IHlbNaosYOTGCThL1VjSYdYHRaB119Mc0R/ilJ5XK+9Aa6/NucR2yxXUInX9qqWBIhynSCrApQ=="],
 
     "@dimforge/rapier3d-compat": ["@dimforge/rapier3d-compat@0.12.0", "", {}, "sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow=="],
 

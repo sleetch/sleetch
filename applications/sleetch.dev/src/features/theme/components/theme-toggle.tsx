@@ -52,6 +52,7 @@ export function ThemeToggle() {
   return (
     <div ref={baseRef}>
       <select
+        aria-label="Theme"
         value={theme}
         onChange={(e) => handleChange(e.target.value as Theme)}
         // onClick={() => handleChange(theme === "dark" ? "light" : "dark")}

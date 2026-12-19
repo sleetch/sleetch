@@ -1,6 +1,7 @@
 import { fromHtml } from 'hast-util-from-html';
 import { toHtml } from 'hast-util-to-html';
 import { get_configuration, type parsed_sleetch_configuration } from '@/configuration';
+import { add_code_copy_buttons } from '@/markdown/lib/plugins/rehype/code-copy';
 import { wrap_table_elements } from '@/markdown/lib/plugins/rehype/table';
 import type { engines } from '../types/engine';
 import { bun } from './engines/bun';
@@ -22,9 +23,10 @@ export const get_parsed_markdown = async (content: string, _engine?: parsed_slee
 	const engine = _engine ? _engine : configuration.markdown.engine;
 	// const start = Date.now();
 	const output = await markdown_engines[engine](content);
-	if (output.type === 'html' && output.html.includes('<table')) {
+	if (output.type === 'html' && /<(?:table|pre)[\s>]/i.test(output.html)) {
 		const tree = fromHtml(output.html, { fragment: true });
 		wrap_table_elements(tree);
+		add_code_copy_buttons(tree);
 		output.html = toHtml(tree);
 	}
 	// const end = Date.now();

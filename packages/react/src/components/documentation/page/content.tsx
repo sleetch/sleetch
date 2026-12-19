@@ -1,4 +1,4 @@
-import { use } from 'react';
+import { type MouseEvent, use } from 'react';
 import '@sleetch/styles/markdown.css';
 import '@sleetch/styles/katex.css';
 import { run } from '@mdx-js/mdx';
@@ -25,10 +25,35 @@ function getCompiledMDX(code: string, baseUrl: string) {
 
 	return promise;
 }
+async function handleCopyCode(event: MouseEvent<HTMLDivElement>) {
+	const target = event.target;
+	if (!(target instanceof Element)) return;
+
+	const button = target.closest<HTMLButtonElement>('.sleetch-code-copy');
+	if (!button) return;
+	event.preventDefault();
+
+	const code = button.closest('.sleetch-code-block')?.querySelector('pre code')?.textContent ?? '';
+	try {
+		await navigator.clipboard.writeText(code);
+		button.dataset.copied = 'true';
+		button.setAttribute('aria-label', 'Copied');
+		button.title = 'Copied';
+	} catch {
+		button.setAttribute('aria-label', 'Copy failed');
+		button.title = 'Copy failed';
+	}
+	window.setTimeout(() => {
+		delete button.dataset.copied;
+		button.setAttribute('aria-label', 'Copy code');
+		button.title = 'Copy code';
+	}, 1600);
+}
+
 export function PageContent({ page, components, baseUrl }: { page: page_module['default']; components?: MDXComponents; baseUrl: string }) {
 	if (page.parsed.type === 'html') {
 		return (
-			<div className="sleetch-markdown">
+			<div className="sleetch-markdown" onClick={handleCopyCode}>
 				<div dangerouslySetInnerHTML={{ __html: page.parsed.html }} />
 			</div>
 		);
@@ -37,7 +62,7 @@ export function PageContent({ page, components, baseUrl }: { page: page_module['
 	const { default: Content } = use(getCompiledMDX(page.parsed.code, baseUrl));
 
 	return (
-		<div className="sleetch-markdown">
+		<div className="sleetch-markdown" onClick={handleCopyCode}>
 			<Content baseUrl={baseUrl} components={components} />
 		</div>
 	);

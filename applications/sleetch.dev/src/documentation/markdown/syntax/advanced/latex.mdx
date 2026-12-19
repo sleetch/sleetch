@@ -12,7 +12,7 @@ engine: mdx-js
 
 First enable this advanced markdown syntax in your configuration.
 
-```ts title="my-project/sleetch.config.ts"
+```ts
 import type { sleetch_configuration } from '@sleetch/server';
 
 export default {
@@ -33,7 +33,7 @@ export default {
 
 <Slot>
 
-```text title='Katex Example'
+```text
 Euler’s identity $e^{i\pi}+1=0$ is a beautiful formula in $\mathbb{R}^2$.
 $$
 \frac {\partial^r} {\partial \omega^r} \left(\frac {y^{\omega}} {\omega}\right)
@@ -43,13 +43,107 @@ $$
 
 </Slot>
 
+<Slot border>
+
+ Euler’s identity $e^{i\pi}+1=0$ is a beautiful formula in $\mathbb{R}^2$.
+ $$
+ \frac {\partial^r} {\partial \omega^r} \left(\frac {y^{\omega}} {\omega}\right)
+ = \left(\frac {y^{\omega}} {\omega}\right) \left\{(\log y)^r + \sum_{i=1}^r \frac {(-1)^ Ir \cdots (r-i+1) (\log y)^{ri}} {\omega^i} \right\}
+ $$
+
+</Slot>
+
+</Slots>
+
+## Simple examples
+
+### Inline math
+
+<Slots>
+
 <Slot>
 
-> Euler’s identity $e^{i\pi}+1=0$ is a beautiful formula in $\mathbb{R}^2$.
-> $$
-> \frac {\partial^r} {\partial \omega^r} \left(\frac {y^{\omega}} {\omega}\right)
-> = \left(\frac {y^{\omega}} {\omega}\right) \left\{(\log y)^r + \sum_{i=1}^r \frac {(-1)^ Ir \cdots (r-i+1) (\log y)^{ri}} {\omega^i} \right\}
-> $$
+```text
+Einstein’s equation: $E = mc^2$.
+```
+
+</Slot>
+
+<Slot border>
+
+Einstein’s equation: $E = mc^2$.
+
+</Slot>
+
+</Slots>
+
+### Fraction
+
+<Slots>
+
+<Slot>
+
+```text
+$$
+\frac{a}{b}
+$$
+```
+
+</Slot>
+
+<Slot border>
+
+$$
+\frac{a}{b}
+$$
+
+</Slot>
+
+</Slots>
+
+### Square root
+
+<Slots>
+
+<Slot>
+
+```text
+$$
+\sqrt{x^2 + y^2}
+$$
+```
+
+</Slot>
+
+<Slot border>
+
+$$
+\sqrt{x^2 + y^2}
+$$
+
+</Slot>
+
+</Slots>
+
+### Greek letters
+
+<Slots>
+
+<Slot>
+
+```text
+$$
+\alpha + \beta = \gamma
+$$
+```
+
+</Slot>
+
+<Slot border>
+
+$$
+\alpha + \beta = \gamma
+$$
 
 </Slot>
 

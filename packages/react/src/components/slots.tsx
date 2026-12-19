@@ -14,8 +14,9 @@ export function Slots({ children, className }: SlotsProps) {
 export interface SlotProps {
 	children?: ReactNode;
 	className?: string;
+	border?: boolean;
 }
 
-export function Slot({ children, className }: SlotProps) {
-	return <div className={clsx(styles.slot, className)}>{children}</div>;
+export function Slot({ children, className, border = false }: SlotProps) {
+	return <div className={clsx(styles.slot, border && styles.bordered, className)}>{children}</div>;
 }

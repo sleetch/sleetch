@@ -440,12 +440,17 @@
 }
 
 .sleetch-markdown .code-title {
+	position: sticky;
+	top: 0;
+	left: 0;
+	z-index: 2;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.5rem;
 	font-family: var(--_sleetch-font-mono);
 	font-size: 0.8em;
+	background: var(--_sleetch-color-card);
 	color: var(--_sleetch-color-muted-foreground);
 	padding: 0.5em var(--_sleetch-padding-pre);
 	border-bottom: var(--_sleetch-hr-height) solid var(--_sleetch-color-border);

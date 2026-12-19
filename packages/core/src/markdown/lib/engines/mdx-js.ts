@@ -1,15 +1,14 @@
-import { pathToFileURL } from 'node:url';
 import { compile } from '@mdx-js/mdx';
 import type { PluggableList } from 'unified';
-import { ROOT_FOLDER } from '@/compiler/utils/constants';
 import { get_configuration } from '@/configuration';
+import { rehype_table_wrapper_plugin } from '@/markdown/lib/plugins/rehype/table';
 import { remark_anchors_plugin } from '@/markdown/lib/plugins/remark/anchors';
 import { remark_gfm_plugin } from '@/markdown/lib/plugins/remark/gfm';
 import type { parser } from '@/markdown/types/engine';
 
 export const mdx_js: parser = async (content: string) => {
 	const remarkPlugins: PluggableList = [[remark_anchors_plugin], [remark_gfm_plugin]];
-	const rehypePlugins: PluggableList = [];
+	const rehypePlugins: PluggableList = [[rehype_table_wrapper_plugin]];
 	const configuration = get_configuration();
 	if (configuration.markdown.plugins.mermaid) {
 		const { rehype_mermaid_plugin } = await import('@/markdown/lib/plugins/rehype/mermaid');

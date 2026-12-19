@@ -150,6 +150,7 @@
 
 .sleetch-markdown code:not(.no-sleetch-markdown *) {
 	font-family: var(--_sleetch-font-mono);
+	font-size: 0.9em;
 	background: var(--_sleetch-color-card);
 	padding: var(--_sleetch-padding-code);
 	border-radius: var(--_sleetch-radius);

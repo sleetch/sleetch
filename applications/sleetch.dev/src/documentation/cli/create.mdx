@@ -1,3 +1,26 @@
 ---
 title: Create from template
+description: Create a new Sleetch app with React Router or Next.js.
+order: 2
 ---
+
+# Create
+
+```bash
+bunx sleetch@latest create app --name <name> --framework <framework>
+```
+
+| Option | Description |
+| --- | --- |
+| `--name` | Name of the folder to create. |
+| `--framework` | `react-router` or `next-webpack`. Defaults to `react-router`. |
+
+The destination folder must not already exist.
+
+For the framework-specific setup commands, use the [React Router](/documentation/getting-started/setup/vite/react-router) or [Next.js](/documentation/getting-started/setup/webpack/next-js) setup guide.
+
+## What it does
+
+`create app` downloads the Sleetch repo from GitHub, picks the requested template, replaces workspace dependency versions with the current CLI version, and copies the template into your folder.
+
+It downloads `main`, so a fresh scaffold can differ from your local checkout.

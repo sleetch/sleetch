@@ -1,0 +1,74 @@
+---
+title: Internationalization
+description: Keep separate documentation trees for each language.
+order: 1
+---
+
+# Internationalization
+
+You can keep a separate docs tree for each language. Same folders and routes, different files.
+
+It does not translate anything for you.
+
+## Setup
+
+Set a default language, then give each content source its language:
+
+```ts title="sleetch.config.ts"
+import type { sleetch_configuration } from '@sleetch/server';
+
+export default {
+  languages: {
+    default: 'en',
+  },
+  sources: [
+    { type: 'file-system', path: './content/en', language: 'en' },
+    { type: 'file-system', path: './content/fr', language: 'fr' },
+  ],
+} satisfies sleetch_configuration;
+```
+
+A source without `language` uses `languages.default`.
+
+With this structure:
+
+```text
+content/
+├── en/
+│   └── getting-started/
+│       └── introduction.mdx
+└── fr/
+    └── getting-started/
+        └── introduction.mdx
+```
+
+Both files can represent the same route in their language trees.
+
+## In your app
+
+The server package exposes language-aware helpers:
+
+| Function | Purpose |
+| --- | --- |
+| `get_tree(language?)` | Gets the sidebar tree for a language. |
+| `get_page(path, language?)` | Gets one page. |
+| `get_pages(language?)` | Gets the pages for a language. |
+| `get_static_paths(transformer, language?)` | Gets paths for prerendering. |
+| `get_languages()` | Gets the languages in the generated manifest. |
+
+The React Router template passes the route locale to these helpers and builds localized links with a path transformer:
+
+```ts
+path_transformer={({ language, path }) => `/${language}/documentation${path}`}
+```
+
+That gives routes like `/en/documentation/getting-started/introduction` and `/fr/documentation/getting-started/introduction`.
+
+The Next.js template uses unlocalized `/documentation/...` routes. Locale-prefixed routing is not automatic in every template.
+
+## Limits
+
+- If a requested language has no configured source, Sleetch uses the default language.
+- If a page is missing from an existing language, Sleetch does not serve another language's page instead.
+- Sleetch does not add a locale switcher or localize the HTML `lang` attribute. Your app needs to handle those.
+- If you prerender localized routes, list the languages you actually configured.

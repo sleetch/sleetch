@@ -1,0 +1,47 @@
+---
+title: Deployment
+description: Build and deploy a Sleetch documentation app.
+order: 6
+---
+
+# Deployment
+
+Sleetch builds the content. Your framework builds the app.
+
+The repo has React Router and Next.js with webpack templates. I do not have a deployment preset for Vercel, Netlify, Cloudflare, or static hosting yet.
+
+## Build and start
+
+After you create an app with one of the setup guides, run:
+
+```bash
+bun run build
+bun run start
+```
+
+The setup guides are for [React Router](/documentation/getting-started/setup/vite/react-router) and [Next.js](/documentation/getting-started/setup/webpack/next-js).
+
+## React Router
+
+The build writes client files to `build/client` and the server entry to `build/server/index.js`.
+
+The template uses server rendering with some prerendered documentation paths. Deploy it to a Node-compatible server. Deploying only `build/client` will leave the server behind.
+
+The template currently prerenders `en` and `fr`. Change that list if your languages are different.
+
+## Next.js with webpack
+
+These scripts run `next build --webpack` and `next start`. The output goes to `.next`.
+
+The documentation route is server-rendered. A static-only export is not configured out of the box.
+
+## Before deploying
+
+- Keep `sleetch.config.ts` and your content sources available during the build.
+- Git-based sources need `git` and network access. Do not commit private tokens to the repo.
+- Sleetch generates files under `node_modules/@sleetch/client/.sleetch`. The framework integration runs the content build. See [Build your docs](/documentation/cli/build) if you need to run it separately.
+- The templates do not need a special Sleetch environment variable.
+- Change hard-coded URLs for your own domain, including RSS, sitemap, LLM text, and Open Graph images.
+- If you use Sleetch Studio in production, its WebSocket server is a separate process. `react-router-serve` and `next start` do not start it.
+
+The current templates do not confirm static-only hosting. Use the server build and keep the content build in the same environment.

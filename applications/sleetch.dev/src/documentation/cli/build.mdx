@@ -1,3 +1,47 @@
 ---
-title: Build 
+title: Build
+description: Build Sleetch content and discover the other CLI commands.
+order: 1
 ---
+
+# Build
+
+This loads your sources and generates the pages, trees, and manifest.
+
+```bash
+bunx sleetch@latest build
+```
+
+When it finishes, your framework can build the app.
+
+## Watch
+
+Add `--watch` if you want it to keep running and rebuild when your sources change.
+
+```bash
+bunx sleetch@latest build --watch
+```
+
+If a change does not show up, check the source path and language first.
+
+## Other commands
+
+| Command | What it does |
+| --- | --- |
+| `sleetch` or `sleetch help` | Shows the available commands. |
+| `sleetch build [--watch]` | Builds your content, optionally watching for changes. |
+| `sleetch studio` | Builds and watches content, then starts the Studio WebSocket server. |
+| `sleetch create app` | Creates a new app from a template. See [Create from template](/documentation/cli/create). |
+| `sleetch clean` | Deletes generated Sleetch caches and cloned git-source caches. |
+
+Use `bunx sleetch@latest` when you want to run the latest published CLI without installing it.
+
+## Clean
+
+If the generated content starts acting up:
+
+```bash
+bunx sleetch@latest clean
+```
+
+This deletes generated caches. Your MDX files stay where they are.

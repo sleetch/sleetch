@@ -1,0 +1,44 @@
+---
+title: Open Graph images
+description: How sleetch.dev generates social preview images for documentation pages.
+---
+
+# Open Graph images
+
+This is how **sleetch.dev** makes social preview images. It is specific to this app right now; the React Router and Next.js templates do not include it.
+
+Each documentation page gets a 1200 × 630 PNG from its title and description.
+
+## Frontmatter
+
+```mdx
+---
+title: Getting started
+description: Install Sleetch and write your first page.
+---
+```
+
+Use `title` and `description`. There is no separate `og:` block.
+
+## Image URL
+
+A page at `/documentation/getting-started/introduction` gets this image URL:
+
+```text
+https://sleetch.dev/documentation/open-graph/getting-started/introduction.png
+```
+
+The route uses Satori and Sharp to make the PNG. It caches the response for one hour.
+
+The documentation route also adds Open Graph and Twitter metadata, including `og:image`, `og:image:width`, `og:image:height`, and `twitter:card`.
+
+## Reusing it
+
+You need a server runtime, the `satori` and `sharp` dependencies, and your own font and logo assets. The current implementation also uses an SVG React import, which needs the matching Vite SVG plugin.
+
+A few things are hard-coded on sleetch.dev:
+
+- The absolute image URL uses `https://sleetch.dev`. Change it for another domain.
+- The font, logo, colors, and layout belong to this app.
+- There is no per-page opt-out or custom image URL frontmatter.
+- The feature is not in the starter templates yet.

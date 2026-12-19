@@ -1,3 +1,117 @@
 ---
 title: CSS Variables
+description: Theme Sleetch with plain CSS variables.
+order: 1
 ---
+
+# CSS variables
+
+You can theme Sleetch with regular CSS variables.
+
+Import the base styles and override what you need on `:root`:
+
+```css
+@import '@sleetch/client/base.css';
+
+:root {
+  --sleetch-color-primary: oklch(54.6% 0.16 262.9);
+  --sleetch-color-text: oklch(0.985 0 0);
+  --sleetch-color-background: oklch(0.145 0 0);
+  --sleetch-font-base: system-ui, sans-serif;
+  --sleetch-radius: 8px;
+}
+```
+
+Everything else keeps its default. Use the public `--sleetch-*` variables. The `--_sleetch-*` names are internal aliases.
+
+## Colors
+
+| Variable | What it controls |
+| --- | --- |
+| `--sleetch-color-primary` | Main accent, focus outlines, and active navigation. |
+| `--sleetch-color-text-primary` | Accent text, links, and highlighted code. |
+| `--sleetch-color-text` | Main text color. |
+| `--sleetch-color-primary-foreground` | Text on primary buttons. |
+| `--sleetch-color-background` | Page and component backgrounds. |
+| `--sleetch-color-secondary` | Secondary button background. |
+| `--sleetch-color-card` | Code blocks, popups, and other card-like surfaces. |
+| `--sleetch-color-muted` | Hover backgrounds. |
+| `--sleetch-color-muted-foreground` | Secondary text and descriptions. |
+| `--sleetch-color-border` | Borders and dividers. |
+| `--sleetch-color-text-underline` | Link underlines and hover borders. |
+| `--sleetch-color-blockquote-border` | Blockquote border. |
+| `--sleetch-color-sidebar` | Desktop sidebar background. |
+
+## Syntax colors
+
+These variables feed the Shiki syntax theme, so they affect rendered code blocks too.
+
+| Variables | Controls |
+| --- | --- |
+| `--sleetch-syntax-keyword`, `--sleetch-syntax-tag` | Keywords and tags. |
+| `--sleetch-syntax-string`, `--sleetch-syntax-literal` | Strings and literals. |
+| `--sleetch-syntax-comment`, `--sleetch-syntax-meta` | Comments and metadata. |
+| `--sleetch-syntax-function`, `--sleetch-syntax-title` | Functions and titles. |
+| `--sleetch-syntax-number` | Numbers. |
+| `--sleetch-syntax-built-in` | Built-in types and classes. |
+| `--sleetch-syntax-variable` | Variables and parameters. |
+| `--sleetch-syntax-operator`, `--sleetch-syntax-punctuation` | Operators and punctuation. |
+| `--sleetch-syntax-class` | Classes. |
+| `--sleetch-syntax-attr` | Attribute names. |
+| `--sleetch-syntax-deletion`, `--sleetch-syntax-addition` | Deleted and added lines. |
+| `--sleetch-syntax-emphasis`, `--sleetch-syntax-strong` | Emphasis and strong text. |
+
+## Typography and layout
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `--sleetch-font-base` | System UI stack | Base font. |
+| `--sleetch-font-mono` | Monospace system stack | Code font. |
+| `--sleetch-font-weight-heading` | `600` | Heading weight. |
+| `--sleetch-font-size-base` | `16px` | Base font size token. |
+| `--sleetch-font-size-h1` | `2em` | Main heading size. |
+| `--sleetch-font-size-h2` | `1.6em` | Section heading size. |
+| `--sleetch-font-size-h3` | `1.3em` | Subsection heading size. |
+| `--sleetch-line-height` | `1.6` | Body line height. |
+| `--sleetch-line-height-heading` | `1.25` | Heading line height. |
+| `--sleetch-header-height` | `3.5em` | Documentation header height. |
+| `--sleetch-sidebar-width` | `clamp(300px, 25vw, 350px)` | Desktop sidebar width. |
+| `--sleetch-radius` | `6px` | Corner radius. |
+| `--sleetch-transition-duration` | `200ms` | Transition duration. |
+| `--sleetch-transition-timing` | `ease` | Transition easing. |
+| `--sleetch-pre-font-size` | `0.9em` | Code block font size. |
+| `--sleetch-pre-line-height` | `1.5` | Code block line height. |
+
+You can also change the spacing:
+
+```css
+:root {
+  --sleetch-margin-heading: 1.2em 0 0.6em;
+  --sleetch-margin-paragraph: 0 0 1em;
+  --sleetch-margin-list: 0 0 1em 2em;
+  --sleetch-padding-pre: 1em;
+  --sleetch-padding-code: 0.2em 0.4em;
+  --sleetch-padding-root: 2em 4em;
+}
+```
+
+## Twoslash popups
+
+Twoslash has its own `--sleetch-twoslash-*` variables for popup colors, borders, fonts, completion states, errors, warnings, and custom tags.
+
+```css
+:root {
+  --sleetch-twoslash-popup-bg: var(--sleetch-color-card);
+  --sleetch-twoslash-popup-color: var(--sleetch-color-text);
+  --sleetch-twoslash-error-color: #f07178;
+  --sleetch-twoslash-warn-color: #e0af68;
+}
+```
+
+The full list is in `packages/styles/src/variables.css`.
+
+## Not wired up yet
+
+Some variables are declared but not used by the current styles: `--sleetch-toc-width`, `--sleetch-margin-li-before`, `--sleetch-mobile-breakpoint`, and `--sleetch-tablet-breakpoint`.
+
+The responsive breakpoints are still hard-coded, so changing these variables will not do anything yet.

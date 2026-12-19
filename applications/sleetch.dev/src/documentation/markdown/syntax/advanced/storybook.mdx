@@ -1,5 +1,74 @@
 ---
 title: Storybook
-description: Use our storybook like API to present react components in the documentation.
+description: Present React component variants in the documentation.
 order: 1
+engine: mdx-js
 ---
+
+# Component stories
+
+This is a small Storybook-like API for showing React component variants in MDX. It is not the official Storybook, and it does not need its own server.
+
+The docs app already has `button`, `file`, and `spinner` stories:
+
+<Book story="button" variants={['default', 'primary', 'secondary']} />
+
+## Use it in MDX
+
+Your page needs `engine: mdx-js`. Your app also needs to pass `Book` through `PageContent`'s `components` prop.
+
+```mdx
+<Book story="button" />
+```
+
+Or show only some variants:
+
+```mdx
+<Book story="button" variants={['default', 'primary']} />
+```
+
+The starter templates do not register `Book` automatically. You need to wire it into your app.
+
+## Define a story
+
+Use `defineStory` to describe the variants:
+
+```tsx title="stories/button.tsx"
+import { Button, defineStory } from '@sleetch/react';
+
+export default defineStory({
+  component: Button,
+  variants: {
+    default: {
+      props: { children: 'Default' },
+    },
+    primary: {
+      props: { children: 'Primary', variant: 'primary' },
+    },
+    dotted: {
+      dotted: true,
+      props: { children: 'Dotted', variant: 'outline' },
+    },
+  },
+});
+```
+
+Each variant needs `props`. Add `dotted: true` for the dotted card background, or use `render(props)` when one component is not enough.
+
+## Register a book
+
+Use `defineBook` with lazy imports:
+
+```tsx title="features/storybook/book.tsx"
+import { defineBook } from '@sleetch/react';
+
+export const { Component: Book } = defineBook({
+  button: () => import('./stories/button'),
+});
+```
+
+Then pass `Book` to `PageContent` alongside components like `Button` and `FileSystem`.
+
+## Limits
+
+This is not a full Storybook replacement. Official Storybook integration and slider controls are not implemented yet.
